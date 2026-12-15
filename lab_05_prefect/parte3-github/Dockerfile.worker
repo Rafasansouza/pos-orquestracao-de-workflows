@@ -1,0 +1,34 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# WORKER (Parte 3, GitHub) — imagem de execução dos flows.
+#
+# Diferença para a Parte 2: esta imagem NÃO contém o código dos
+# flows. Ela tem só Python + Prefect + git + dependências. A cada run, o worker
+# clona o repositório e executa a versão que estiver lá.
+#
+#   Mudou o código do flow    → git push (sem rebuild)
+#   Mudou requirements.txt    → rebuild desta imagem
+#
+# Build:
+#   docker compose -f docker-compose.worker.yml build
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Mesma versão do scheduler: server e worker com versões diferentes podem
+# ser incompatíveis.
+FROM prefecthq/prefect:3.7.6-python3.12
+
+# git é OBRIGATÓRIO: sem ele o clone falha com "git: not found".
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/prefect
+
+# Dependências dos flows ficam na imagem (o clone traz só o código).
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Sem COPY flows/: o código vem do repositório a cada run.
+# Sem COPY deploy.py: nesta variante o deploy.py roda no HOST.
+
+# O container sobe como worker escutando o pool "encontro-05".
+CMD ["prefect", "worker", "start", "--pool", "encontro-05"]

@@ -1,0 +1,53 @@
+# ══════════════════════════════════════════════════════════════════════════════
+# WORKERS (a "caixa verde", replicável): executam os flows.
+# Variante GitHub: a imagem não tem o código; cada run clona o repositório.
+#
+# Responsabilidade: executar. NÃO orquestra nem agenda.
+# Orquestração fica no scheduler da Parte 2 (parte2-distribuido/prefect-scheduler).
+#
+# Pode rodar na mesma máquina do scheduler ou em qualquer outra —
+# basta o PREFECT_API_URL (em environment, abaixo) apontar para o scheduler.
+#
+# Subir 3 workers (distribuição local):
+#   docker compose -f docker-compose.worker.yml up -d --scale prefect-worker=3
+#
+# Registrar deployments (nesta variante, no HOST, com o .venv ativo):
+#   python deploy.py
+#
+# Ver logs de todos os workers:
+#   docker compose -f docker-compose.worker.yml logs -f
+# ══════════════════════════════════════════════════════════════════════════════
+
+# Nome do projeto: os containers se chamam parte3-workers-prefect-worker-1, -2, -3.
+name: parte3-workers
+
+services:
+  prefect-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+
+    # Endereço do scheduler visto de DENTRO do container: "localhost" seria o
+    # próprio container; host.docker.internal é a sua máquina.
+    # Workers em OUTRA máquina: troque pelo IP do scheduler (ex.: http://192.168.0.10:4200/api).
+    # Fica aqui, e não num .env: o Prefect lê o .env da pasta atual, e esse
+    # endereço não funciona nos comandos que você roda no seu terminal.
+    environment:
+      PREFECT_API_URL: http://host.docker.internal:4200/api
+
+    # Reinicia automaticamente se o worker cair (ex: falha de rede transitória).
+    # "unless-stopped" = reinicia sempre, exceto quando parado manualmente.
+    restart: unless-stopped
+
+    # Sem container_name — obrigatório para --scale funcionar.
+    # Com container_name fixo, o Docker não consegue criar múltiplas réplicas
+    # do mesmo serviço (nomes de container precisam ser únicos).
+
+    # ── extra_hosts ────────────────────────────────────────────────────────────
+    # Resolve host.docker.internal para o IP do host no Linux.
+    # No Mac e Windows o Docker Desktop já faz isso automaticamente.
+    # No Linux sem esta entrada, host.docker.internal não existe e o worker
+    # não consegue alcançar o scheduler rodando no host.
+    # Em outra máquina/nuvem: remova esta entrada e ajuste o PREFECT_API_URL acima.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
