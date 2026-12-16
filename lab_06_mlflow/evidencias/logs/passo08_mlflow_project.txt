@@ -1,0 +1,43 @@
+(.venv) PS> Get-Content MLproject
+name: wine-classification
+
+python_env: python_env.yaml
+
+entry_points:
+  main:
+    parameters:
+      n_estimators: {type: int, default: 100}
+      max_depth: {type: int, default: 5}
+    command: "python pipeline_ml.py --n_estimators {n_estimators} --max_depth {max_depth}"
+
+(.venv) PS> $env:MLFLOW_TRACKING_URI = "http://127.0.0.1:5000"
+(.venv) PS> mlflow run . -P n_estimators=200 -P max_depth=8 --experiment-name wine-classification --env-manager local
+
+2026/12/15 21:24:40 INFO mlflow.projects.utils: === Created directory C:\Users\Rafael\AppData\Local\Temp\tmpyn0ih2c7 for downloading remote URIs passed to arguments of type 'path' ===
+2026/12/15 21:24:40 INFO mlflow.projects.backend.local: === Running command 'python pipeline_ml.py --n_estimators 200 --max_depth 8' in run with ID 'f480887b2ed742ada0c07234ad2b6076' === 
+2026/12/15 21:24:49 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+2026/12/15 21:24:55 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+2026/12/15 21:24:59 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+Treino: 142 amostras | Teste: 36 amostras
+
+Treinando LogisticRegression...
+🏃 View run LogisticRegression at: http://127.0.0.1:5000/#/experiments/1/runs/465d4275f6cc413c9091fd060e2b5fae
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+  accuracy=1.000 | f1=1.000 | run_id=465d4275f6cc413c9091fd060e2b5fae
+
+Treinando RandomForest...
+🏃 View run RandomForest at: http://127.0.0.1:5000/#/experiments/1/runs/3ea2878a73264413b4c4c13271bee460
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+  accuracy=1.000 | f1=1.000 | run_id=3ea2878a73264413b4c4c13271bee460
+
+Treinando GradientBoosting...
+🏃 View run GradientBoosting at: http://127.0.0.1:5000/#/experiments/1/runs/3df51893c5eb47fb9088ad0fcc59a971
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+  accuracy=0.944 | f1=0.944 | run_id=3df51893c5eb47fb9088ad0fcc59a971
+🏃 View run pipeline at: http://127.0.0.1:5000/#/experiments/1/runs/f480887b2ed742ada0c07234ad2b6076
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+
+Treino concluído. Veja os runs em http://127.0.0.1:5000
+2026/12/15 21:25:04 INFO mlflow.projects: === Run (ID 'f480887b2ed742ada0c07234ad2b6076') succeeded ===
+🏃 View run pipeline at: http://127.0.0.1:5000/#/experiments/1/runs/f480887b2ed742ada0c07234ad2b6076
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1

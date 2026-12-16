@@ -1,0 +1,8 @@
+Dataset: 178 linhas, 4 colunas
+✓ Dados válidos: todos os checks passaram
+🏃 View run data-validation at: http://127.0.0.1:5000/#/experiments/1/runs/6f9afdf29f774aa99549aff885f5f5e9
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+✗ Schema rejeitou os dados (esperado):
+  Column 'alcohol' failed element-wise validator number 0: in_range(8.0, 16.0) failure cases: 99.0
+🏃 View run data-validation-failed at: http://127.0.0.1:5000/#/experiments/1/runs/de8f37e681b348108ca88f954e1ea6ad
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1

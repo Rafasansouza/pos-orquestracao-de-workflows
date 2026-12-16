@@ -1,0 +1,6 @@
+2026/12/15 21:21:35 WARNING mlflow.sklearn: Saving scikit-learn models in the pickle or cloudpickle format requires exercising caution because these formats rely on Python's object serialization mechanism, which can execute arbitrary code during deserialization. The recommended safe alternative is the 'skops' format. For more information, see: https://scikit-learn.org/stable/model_persistence.html
+C:\Users\Rafael\Documents\workspaces\pos-orquestracao-de-workflows\lab_06_mlflow\.venv\Lib\site-packages\sklearn\metrics\_classification.py:3421: FutureWarning: `y_pred` was renamed to `y_proba` in version 1.9 and will be removed in 1.11. Use `y_proba` instead.
+  warnings.warn(
+🏃 View run RF-autolog at: http://127.0.0.1:5000/#/experiments/1/runs/bada1ebc77a8456facb7ddbbe3b8eafb
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/1
+Run 'RF-autolog' concluído. Compare com o run 'RandomForest' na interface.

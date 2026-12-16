@@ -1,0 +1,17 @@
+(.venv) PS> $env:MLFLOW_TRACKING_URI = "http://127.0.0.1:5000"
+(.venv) PS> mlflow models serve -m "models:/wine-classifier@champion" --port 5001 --env-manager local
+
+--- Chamada da API (Terminal 2) ---
+
+(.venv) PS> Invoke-RestMethod -Method Post -Uri http://127.0.0.1:5001/invocations -ContentType "application/json" -InFile exemplo.json
+
+predictions
+-----------
+          0
+
+--- Mesma chamada via curl (JSON bruto) ---
+
+$ curl -X POST http://127.0.0.1:5001/invocations -H "Content-Type: application/json" -d @exemplo.json
+{"predictions": [0]}
+
+# A classe 0 e o primeiro produtor: e a classe real desse vinho no dataset.

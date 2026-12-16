@@ -1,0 +1,12 @@
+Successfully registered model 'wine-classifier'.
+2026/12/15 21:20:29 WARNING mlflow.tracking._model_registry.fluent: Run with id 2f7a76de8d2a44eaa107105fda7c8aef has no artifacts at artifact path 'model', registering model based on models:/m-9b43db2581d34380922658c14297f4a5 instead
+2026/12/15 21:20:29 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: wine-classifier, version 1
+Created version '1' of model 'wine-classifier'.
+Melhor run: RandomForest
+  accuracy : 1.000
+  run_id   : 2f7a76de8d2a44eaa107105fda7c8aef
+
+Registrado 'wine-classifier' versão 1
+Alias @champion -> versão 1
+
+Para carregar em qualquer lugar: models:/wine-classifier@champion

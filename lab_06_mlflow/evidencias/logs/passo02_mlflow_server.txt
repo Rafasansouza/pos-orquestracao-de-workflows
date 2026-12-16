@@ -1,0 +1,35 @@
+(.venv) PS> mlflow server --host 127.0.0.1 --port 5000 --backend-store-uri sqlite:///mlflow.db
+
+Registry store URI not provided. Using backend store URI.
+mlflow : 2026/12/15 21:16:26 INFO mlflow.store.db.utils: Creating initial MLflow database tables...
+ 
+2026/12/15 21:16:26 INFO mlflow.store.db.utils: Updating database tables
+[MLflow] Security middleware enabled with default settings (localhost-only). To allow connections from other hosts, use --host 0.0.0.0 and configure --allowed-hosts and 
+--cors-allowed-origins.
+2026/12/15 21:16:28 WARNING mlflow.server: MLflow job execution requirements not met (MLflow job backend does not support Windows system.). Server will start without job 
+execution support. Errors will be surfaced at job invocation time.
+2026/12/15 21:16:28 INFO:     Uvicorn running on http://127.0.0.1:5000 (Press CTRL+C to quit)
+2026/12/15 21:16:28 INFO:     Started parent process [153148]
+C:\Users\Rafael\Documents\workspaces\pos-orquestracao-de-workflows\lab_06_mlflow\.venv\Lib\site-packages\mlflow\server\fastapi_app.py:24: StarletteDeprecationWarning: 
+starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import WSGIResponder, build_environ
+C:\Users\Rafael\Documents\workspaces\pos-orquestracao-de-workflows\lab_06_mlflow\.venv\Lib\site-packages\mlflow\server\fastapi_app.py:24: StarletteDeprecationWarning: 
+starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import WSGIResponder, build_environ
+C:\Users\Rafael\Documents\workspaces\pos-orquestracao-de-workflows\lab_06_mlflow\.venv\Lib\site-packages\mlflow\server\fastapi_app.py:24: StarletteDeprecationWarning: 
+starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import WSGIResponder, build_environ
+C:\Users\Rafael\Documents\workspaces\pos-orquestracao-de-workflows\lab_06_mlflow\.venv\Lib\site-packages\mlflow\server\fastapi_app.py:24: StarletteDeprecationWarning: 
+starlette.middleware.wsgi is deprecated and will be removed in a future release. Please refer to https://github.com/abersheeran/a2wsgi as a replacement.
+  from starlette.middleware.wsgi import WSGIResponder, build_environ
+2026/12/15 21:16:33 INFO:     Started server process [146188]
+2026/12/15 21:16:33 INFO:     Waiting for application startup.
+2026/12/15 21:16:33 INFO:     Started server process [149692]
+2026/12/15 21:16:33 INFO:     Waiting for application startup.
+2026/12/15 21:16:33 INFO:     Started server process [148136]
+2026/12/15 21:16:33 INFO:     Waiting for application startup.
+2026/12/15 21:16:33 INFO:     Started server process [152016]
+2026/12/15 21:16:33 INFO:     Waiting for application startup.
+2026/12/15 21:16:33 INFO:     Application startup complete.
+
+[... 595 linhas de log de requisicoes HTTP omitidas; arquivo completo em evidencias/logs/passo02_mlflow_server_completo.txt ...]

@@ -1,0 +1,9 @@
+﻿PS C:\...\lab_06_mlflow> .venv\Scripts\Activate.ps1
+(.venv) PS C:\...\lab_06_mlflow> python --version
+Python 3.13.7
+
+(.venv) PS C:\...\lab_06_mlflow> mlflow --version
+mlflow, version 3.18.1
+
+(.venv) PS C:\...\lab_06_mlflow> echo $env:PREFECT_HOME
+C:\Users\Rafael\Documents\workspaces\pos-orquestracao-de-workflows\lab_06_mlflow\.venv\..\prefect_home

@@ -1,0 +1,14 @@
+=== Passo 11 - Estado final (antes de encerrar os servers) ===
+
+Experimento 0: Default                -> 0 runs ativos
+Experimento 1: wine-classification    -> 11 runs ativos
+Experimento 2: wine-prefect           -> 6 runs ativos
+
+Model Registry: wine-classifier
+  versao 1  (sem alias)    run_id=2f7a76de8d2a44eaa107105fda7c8aef
+  versao 2  @champion      run_id=409597fd620146bd9c1c7169a75a900f
+
+Artefatos persistidos:
+  mlflow.db      -> runs, parametros, metricas e Model Registry
+  mlartifacts/   -> arquivos dos modelos
+  prefect_home/  -> prefect.db com as flow runs
